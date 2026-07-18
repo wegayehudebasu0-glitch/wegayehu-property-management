@@ -1,0 +1,3252 @@
+css/tenants.css
+/* ================================
+   TENANT MANAGEMENT STYLE
+================================ */
+
+*{
+    box-sizing:border-box;
+}
+
+
+/* Main Layout */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+
+/* Content Area */
+
+.content{
+    flex:1;
+    padding:20px;
+    margin-left:250px;
+}
+
+
+/* Top Header */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:white;
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+}
+
+
+.topbar h1{
+
+    font-size:24px;
+    color:#1f2937;
+
+}
+
+
+.topbar button{
+
+    background:#2563eb;
+    color:white;
+
+    border:none;
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+}
+
+
+.topbar button:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+
+/* Search Section */
+
+
+.search-area{
+
+    margin:25px 0;
+
+}
+
+
+.search-area input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+
+
+/* Table */
+
+
+.table-container{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    overflow-x:auto;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:900px;
+
+}
+
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+th{
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+tbody tr:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+/* Tenant Photo */
+
+
+.tenant-photo{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+
+
+/* Status */
+
+
+.status-active{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+
+.status-inactive{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+
+
+.status-notice{
+
+    color:#d97706;
+
+    font-weight:bold;
+
+}
+
+
+
+/* Action Buttons */
+
+
+.action-btn{
+
+    border:none;
+
+    padding:7px 12px;
+
+    margin:2px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+.delete-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+
+/* ================================
+   MODAL
+================================ */
+
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.5);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+
+
+.modal-content{
+
+
+    background:white;
+
+    width:420px;
+
+    max-width:95%;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    animation:show .3s ease;
+
+
+}
+
+
+
+@keyframes show{
+
+
+from{
+
+transform:scale(.8);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+/* Form */
+
+
+.form-group{
+
+    margin-bottom:15px;
+
+}
+
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:bold;
+
+    color:#374151;
+
+}
+
+
+
+.form-group input,
+.form-group select{
+
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:7px;
+
+    font-size:15px;
+
+}
+
+
+
+
+.buttons{
+
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:10px;
+
+    margin-top:20px;
+
+
+}
+
+
+.buttons button{
+
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+
+}
+
+
+.buttons button[type="submit"]{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+#cancelBtn{
+
+    background:#6b7280;
+
+    color:white;
+
+}
+
+
+
+/* ================================
+ MOBILE RESPONSIVE
+================================ */
+
+
+@media(max-width:900px){
+
+
+.content{
+
+    margin-left:0;
+
+    padding:15px;
+
+}
+
+
+
+.topbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    align-items:flex-start;
+
+}
+
+
+.topbar button{
+
+    width:100%;
+
+}
+
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.topbar h1{
+
+    font-size:20px;
+
+}
+
+
+.modal-content{
+
+    width:95%;
+
+}
+
+
+.search-area input{
+
+    font-size:14px;
+
+}
+
+
+}
+css/rent.css
+/* ==================================
+   RENT COLLECTION STYLE
+================================== */
+
+
+/* Main Layout */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+
+.content{
+
+    flex:1;
+
+    margin-left:250px;
+
+    padding:20px;
+
+}
+
+
+/* Header */
+
+
+.topbar{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+
+}
+
+
+.topbar h1{
+
+    color:#1f2937;
+
+    font-size:26px;
+
+}
+
+
+
+.topbar button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+
+.topbar button:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+
+/* Search */
+
+.search-area{
+
+    margin:25px 0;
+
+}
+
+
+.search-area input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    border:1px solid #ddd;
+
+    font-size:16px;
+
+}
+
+
+
+/* Table Container */
+
+
+.table-container{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+    overflow-x:auto;
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    min-width:900px;
+
+    border-collapse:collapse;
+
+}
+
+
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+th{
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+
+td{
+
+    padding:14px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+
+tbody tr:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+
+/* Payment Status */
+
+
+.status-paid{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+
+
+.status-pending{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+
+
+
+/* Action Buttons */
+
+
+.action-btn{
+
+    padding:7px 12px;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin:2px;
+
+}
+
+
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+.delete-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+
+
+/* ==========================
+   MODAL DESIGN
+========================== */
+
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+
+    background:
+    rgba(0,0,0,0.5);
+
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+
+
+.modal-content{
+
+
+    background:white;
+
+    width:420px;
+
+    max-width:95%;
+
+
+    padding:25px;
+
+
+    border-radius:12px;
+
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2);
+
+
+}
+
+
+
+.modal-content h2{
+
+    margin-bottom:20px;
+
+    color:#1f2937;
+
+}
+
+
+
+/* Form */
+
+
+.form-group{
+
+    margin-bottom:15px;
+
+}
+
+
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:bold;
+
+}
+
+
+
+.form-group input,
+
+.form-group select{
+
+
+    width:100%;
+
+
+    padding:12px;
+
+
+    border-radius:7px;
+
+
+    border:1px solid #ddd;
+
+
+}
+
+
+
+.buttons{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+
+
+.buttons button{
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+}
+
+
+
+.buttons button[type="submit"]{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+#cancelRent{
+
+    background:#6b7280;
+
+    color:white;
+
+}
+
+
+
+/* ==========================
+   MOBILE RESPONSIVE
+========================== */
+
+
+@media(max-width:900px){
+
+
+.content{
+
+    margin-left:0;
+
+    padding:15px;
+
+}
+
+
+
+.topbar{
+
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+}
+
+
+
+.topbar button{
+
+    width:100%;
+
+}
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.topbar h1{
+
+    font-size:20px;
+
+}
+
+
+.modal-content{
+
+    width:95%;
+
+}
+
+
+.search-area input{
+
+    font-size:14px;
+
+}
+
+
+}
+css/utilities.css
+/* =====================================
+   UTILITY BILLING STYLE
+===================================== */
+
+
+.container{
+
+    display:flex;
+    min-height:100vh;
+
+}
+
+
+
+.content{
+
+    flex:1;
+
+    margin-left:250px;
+
+    padding:20px;
+
+}
+
+
+
+/* Header */
+
+
+.topbar{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+}
+
+
+
+.topbar h1{
+
+    color:#1f2937;
+
+    font-size:25px;
+
+}
+
+
+
+.topbar button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+
+.topbar button:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+
+/* Search */
+
+
+.search-area{
+
+    margin:25px 0;
+
+}
+
+
+
+.search-area input{
+
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    border:1px solid #ddd;
+
+    font-size:16px;
+
+}
+
+
+
+
+
+/* Table */
+
+
+.table-container{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    overflow-x:auto;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    min-width:950px;
+
+    border-collapse:collapse;
+
+}
+
+
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+th{
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+
+td{
+
+    padding:14px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+
+tbody tr:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+
+
+
+/* Utility Type */
+
+
+.water{
+
+    color:#0284c7;
+
+    font-weight:bold;
+
+}
+
+
+
+.electricity{
+
+    color:#ca8a04;
+
+    font-weight:bold;
+
+}
+
+
+
+
+/* Buttons */
+
+
+.action-btn{
+
+    padding:7px 12px;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin:2px;
+
+}
+
+
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+.delete-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+
+
+
+/* ===========================
+   MODAL
+=========================== */
+
+
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+
+    background:
+    rgba(0,0,0,.5);
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    z-index:1000;
+
+
+}
+
+
+
+.modal-content{
+
+
+    background:white;
+
+
+    width:430px;
+
+
+    max-width:95%;
+
+
+    padding:25px;
+
+
+    border-radius:12px;
+
+
+}
+
+
+
+.modal-content h2{
+
+
+    margin-bottom:20px;
+
+    color:#1f2937;
+
+}
+
+
+
+
+
+/* Form */
+
+
+.form-group{
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+.form-group label{
+
+
+    display:block;
+
+
+    margin-bottom:6px;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+.form-group input,
+
+.form-group select{
+
+
+    width:100%;
+
+
+    padding:12px;
+
+
+    border:1px solid #ddd;
+
+
+    border-radius:7px;
+
+
+}
+
+
+
+
+
+.buttons{
+
+
+    display:flex;
+
+
+    justify-content:flex-end;
+
+
+    gap:10px;
+
+
+    margin-top:20px;
+
+
+}
+
+
+
+.buttons button{
+
+
+    padding:12px 20px;
+
+
+    border:none;
+
+
+    border-radius:7px;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+.buttons button[type="submit"]{
+
+
+    background:#2563eb;
+
+
+    color:white;
+
+
+}
+
+
+
+#cancelUtility{
+
+
+    background:#6b7280;
+
+
+    color:white;
+
+
+}
+
+
+
+
+
+/* Mobile Responsive */
+
+
+@media(max-width:900px){
+
+
+.content{
+
+
+    margin-left:0;
+
+
+    padding:15px;
+
+
+}
+
+
+
+.topbar{
+
+
+    flex-direction:column;
+
+
+    gap:15px;
+
+
+    align-items:flex-start;
+
+
+}
+
+
+
+.topbar button{
+
+
+    width:100%;
+
+
+}
+
+
+}
+
+
+
+
+@media(max-width:600px){
+
+
+.topbar h1{
+
+
+    font-size:20px;
+
+
+}
+
+
+.modal-content{
+
+
+    width:95%;
+
+
+}
+
+
+
+.search-area input{
+
+
+    font-size:14px;
+
+
+}
+
+
+}
+css/maintenance.css
+/* =====================================
+   MAINTENANCE MANAGEMENT STYLE
+===================================== */
+
+
+.container{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+
+.content{
+
+    flex:1;
+
+    margin-left:250px;
+
+    padding:20px;
+
+}
+
+
+
+/* Header */
+
+
+.topbar{
+
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+
+}
+
+
+
+.topbar h1{
+
+    color:#1f2937;
+
+    font-size:25px;
+
+}
+
+
+
+.topbar button{
+
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+
+}
+
+
+
+.topbar button:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+
+
+
+/* Search */
+
+
+.search-area{
+
+
+    margin:25px 0;
+
+
+}
+
+
+
+.search-area input{
+
+
+    width:100%;
+
+
+    padding:14px;
+
+
+    border-radius:8px;
+
+
+    border:1px solid #ddd;
+
+
+    font-size:16px;
+
+
+}
+
+
+
+
+/* Table */
+
+
+.table-container{
+
+
+    background:white;
+
+
+    padding:20px;
+
+
+    border-radius:12px;
+
+
+    overflow-x:auto;
+
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.08);
+
+
+}
+
+
+
+
+table{
+
+
+    width:100%;
+
+
+    min-width:1000px;
+
+
+    border-collapse:collapse;
+
+
+}
+
+
+
+
+thead{
+
+
+    background:#2563eb;
+
+
+    color:white;
+
+
+}
+
+
+
+
+th{
+
+
+    padding:15px;
+
+
+    text-align:left;
+
+
+}
+
+
+
+td{
+
+
+    padding:14px;
+
+
+    border-bottom:1px solid #eee;
+
+
+}
+
+
+
+tbody tr:hover{
+
+
+    background:#f3f4f6;
+
+
+}
+
+
+
+
+
+/* Status */
+
+
+.status-pending{
+
+
+    color:#dc2626;
+
+
+    font-weight:bold;
+
+
+}
+
+
+.status-in-progress{
+
+
+    color:#d97706;
+
+
+    font-weight:bold;
+
+
+}
+
+
+.status-completed{
+
+
+    color:#16a34a;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+/* Priority */
+
+
+.priority-high{
+
+
+    color:#dc2626;
+
+
+    font-weight:bold;
+
+
+}
+
+
+.priority-medium{
+
+
+    color:#d97706;
+
+
+    font-weight:bold;
+
+
+}
+
+
+.priority-low{
+
+
+    color:#16a34a;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+/* Buttons */
+
+
+.action-btn{
+
+
+    padding:7px 12px;
+
+
+    border:none;
+
+
+    border-radius:6px;
+
+
+    cursor:pointer;
+
+
+    margin:2px;
+
+
+}
+
+
+
+.edit-btn{
+
+
+    background:#2563eb;
+
+
+    color:white;
+
+
+}
+
+
+
+.delete-btn{
+
+
+    background:#dc2626;
+
+
+    color:white;
+
+
+}
+
+
+
+
+
+
+/* ==========================
+   MODAL
+========================== */
+
+
+
+.modal{
+
+
+    display:none;
+
+
+    position:fixed;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+
+    background:
+    rgba(0,0,0,.5);
+
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+    z-index:1000;
+
+
+}
+
+
+
+
+.modal-content{
+
+
+    background:white;
+
+
+    width:450px;
+
+
+    max-width:95%;
+
+
+    padding:25px;
+
+
+    border-radius:12px;
+
+
+}
+
+
+
+
+.modal-content h2{
+
+
+    margin-bottom:20px;
+
+
+    color:#1f2937;
+
+
+}
+
+
+
+
+
+
+/* Form */
+
+
+.form-group{
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+.form-group label{
+
+
+    display:block;
+
+
+    margin-bottom:6px;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+.form-group input,
+
+
+.form-group select,
+
+
+.form-group textarea{
+
+
+    width:100%;
+
+
+    padding:12px;
+
+
+    border-radius:7px;
+
+
+    border:1px solid #ddd;
+
+
+    font-size:15px;
+
+
+}
+
+
+
+.form-group textarea{
+
+
+    height:90px;
+
+
+    resize:none;
+
+
+}
+
+
+
+
+
+.buttons{
+
+
+    display:flex;
+
+
+    justify-content:flex-end;
+
+
+    gap:10px;
+
+
+    margin-top:20px;
+
+
+}
+
+
+
+.buttons button{
+
+
+    padding:12px 20px;
+
+
+    border:none;
+
+
+    border-radius:7px;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+.buttons button[type="submit"]{
+
+
+    background:#2563eb;
+
+
+    color:white;
+
+
+}
+
+
+
+#cancelMaintenance{
+
+
+    background:#6b7280;
+
+
+    color:white;
+
+
+}
+
+
+
+
+
+
+
+/* Mobile Responsive */
+
+
+@media(max-width:900px){
+
+
+.content{
+
+
+    margin-left:0;
+
+
+    padding:15px;
+
+
+}
+
+
+
+.topbar{
+
+
+    flex-direction:column;
+
+
+    align-items:flex-start;
+
+
+    gap:15px;
+
+
+}
+
+
+
+.topbar button{
+
+
+    width:100%;
+
+
+}
+
+
+
+}
+
+
+
+
+
+@media(max-width:600px){
+
+
+.topbar h1{
+
+
+    font-size:20px;
+
+
+}
+
+
+
+.modal-content{
+
+
+    width:95%;
+
+
+}
+
+
+
+.search-area input{
+
+
+    font-size:14px;
+
+
+}
+
+
+
+}
+css/reports.css
+/* ==========================================
+   REPORTS & ANALYTICS
+==========================================*/
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+}
+
+/* Layout */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+.content{
+    flex:1;
+    margin-left:250px;
+    padding:20px;
+}
+
+/* ======================================
+   Header
+======================================*/
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#fff;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+
+    margin-bottom:25px;
+
+}
+
+.topbar h1{
+    margin:0;
+    color:#1f2937;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.actions button{
+
+    background:#2563eb;
+    color:#fff;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.actions button:hover{
+    background:#1d4ed8;
+}
+
+/* ======================================
+   Report Cards
+======================================*/
+
+.report-cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.report-card{
+
+    background:#fff;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+
+}
+
+.report-card h4{
+
+    margin:0;
+
+    color:#6b7280;
+
+    font-size:15px;
+
+}
+
+.report-card h2{
+
+    margin-top:15px;
+
+    color:#2563eb;
+
+    font-size:30px;
+
+}
+
+/* ======================================
+   Tables
+======================================*/
+
+.table-container{
+
+    background:#fff;
+
+    padding:20px;
+
+    margin-bottom:30px;
+
+    border-radius:12px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+
+    overflow-x:auto;
+
+}
+
+.table-container h2{
+
+    margin-bottom:20px;
+
+    color:#1f2937;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:750px;
+
+}
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+th{
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:14px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#f9fafb;
+
+}
+
+/* ======================================
+   Financial Colors
+======================================*/
+
+.positive{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+.negative{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+
+.warning{
+
+    color:#d97706;
+
+    font-weight:bold;
+
+}
+
+/* ======================================
+   Print Style
+======================================*/
+
+@media print{
+
+.sidebar{
+
+display:none;
+
+}
+
+.content{
+
+margin:0;
+
+padding:0;
+
+}
+
+.actions{
+
+display:none;
+
+}
+
+body{
+
+background:white;
+
+}
+
+.table-container,
+.report-card{
+
+box-shadow:none;
+
+border:1px solid #ddd;
+
+}
+
+}
+
+/* ======================================
+   Responsive
+======================================*/
+
+@media(max-width:900px){
+
+.content{
+
+margin-left:0;
+
+padding:15px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+.actions{
+
+width:100%;
+
+}
+
+.actions button{
+
+flex:1;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.topbar h1{
+
+font-size:22px;
+
+}
+
+.report-card h2{
+
+font-size:24px;
+
+}
+
+table{
+
+font-size:14px;
+
+}
+
+}
+css/login.css
+body{
+
+margin:0;
+
+font-family:Arial, sans-serif;
+
+background:#f3f4f6;
+
+}
+
+
+
+.login-container{
+
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+}
+
+
+
+.login-box{
+
+
+background:white;
+
+width:380px;
+
+padding:30px;
+
+border-radius:12px;
+
+
+box-shadow:
+
+0 5px 20px rgba(0,0,0,.15);
+
+
+}
+
+
+
+.login-box h1{
+
+
+text-align:center;
+
+color:#2563eb;
+
+
+}
+
+
+
+.login-box p{
+
+
+text-align:center;
+
+color:#666;
+
+
+}
+
+
+
+.form-group{
+
+
+margin-bottom:15px;
+
+
+}
+
+
+
+.form-group label{
+
+
+display:block;
+
+margin-bottom:6px;
+
+font-weight:bold;
+
+
+}
+
+
+
+.form-group input,
+
+.form-group select{
+
+
+width:100%;
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+
+}
+
+
+
+button{
+
+
+width:100%;
+
+
+padding:14px;
+
+
+background:#2563eb;
+
+
+color:white;
+
+
+border:none;
+
+
+border-radius:8px;
+
+
+cursor:pointer;
+
+
+font-size:16px;
+
+
+}
+
+
+
+button:hover{
+
+
+background:#1d4ed8;
+
+
+}
+
+
+
+#loginMessage{
+
+
+color:red;
+
+margin-top:15px;
+
+
+}
+css/tenant-mobile.css
+/* =====================================
+   TENANT MOBILE RESPONSIVE DESIGN
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* Layout */
+
+.mobile-container{
+    max-width:480px;
+    margin:auto;
+    min-height:100vh;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Header */
+
+.mobile-header{
+    background:#2563eb;
+    color:#fff;
+    padding:18px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* Welcome */
+
+.welcome{
+    padding:20px;
+}
+
+.welcome h2{
+    margin-bottom:5px;
+}
+
+.welcome p{
+    color:#666;
+}
+
+/* Dashboard Cards */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    padding:20px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+    text-align:center;
+
+}
+
+.card h4{
+
+    color:#666;
+
+    margin-bottom:10px;
+
+}
+
+.card h2{
+
+    color:#2563eb;
+
+}
+
+/* Quick Actions */
+
+.quick-actions{
+
+    padding:20px;
+
+}
+
+.quick-actions button{
+
+    width:100%;
+
+    margin-bottom:12px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+.quick-actions button:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* Bottom Navigation */
+
+.bottom-nav{
+
+    margin-top:auto;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    background:white;
+
+    border-top:1px solid #ddd;
+
+    padding:10px 0;
+
+    position:sticky;
+
+    bottom:0;
+
+}
+
+.bottom-nav a{
+
+    text-decoration:none;
+
+    color:#666;
+
+    font-size:13px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.bottom-nav a.active{
+
+    color:#2563eb;
+
+}
+
+/* Responsive */
+
+@media(max-width:480px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.mobile-header{
+
+font-size:20px;
+
+}
+
+}
+
+css/payment.css
+
+/* ==========================================
+   PAYMENT CENTER
+==========================================*/
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* ==========================================
+   Layout
+==========================================*/
+
+.mobile-container{
+
+    max-width:480px;
+
+    margin:0 auto;
+
+    min-height:100vh;
+
+    background:#ffffff;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================================
+   Header
+==========================================*/
+
+.mobile-header{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+.mobile-header h1{
+
+    margin:0;
+
+    font-size:24px;
+
+}
+
+.mobile-header p{
+
+    margin-top:8px;
+
+    opacity:.9;
+
+}
+
+/* ==========================================
+   Summary Cards
+==========================================*/
+
+.summary-cards{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:15px;
+
+    padding:20px;
+
+}
+
+.summary-card{
+
+    background:#fff;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+.summary-card h3{
+
+    margin:0;
+
+    color:#6b7280;
+
+    font-size:15px;
+
+}
+
+.summary-card h2{
+
+    margin:12px 0 5px;
+
+    color:#2563eb;
+
+    font-size:28px;
+
+}
+
+.summary-card p{
+
+    margin:0;
+
+    color:#666;
+
+}
+
+.summary-card.total{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.summary-card.total h3,
+.summary-card.total h1{
+
+    color:white;
+
+}
+
+/* ==========================================
+   Tables
+==========================================*/
+
+.invoice-section,
+.history-section{
+
+    padding:20px;
+
+}
+
+.invoice-section h2,
+.history-section h2{
+
+    margin-bottom:15px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+th{
+
+    padding:12px;
+
+    text-align:left;
+
+    font-size:14px;
+
+}
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+   Status Badges
+==========================================*/
+
+.status-paid{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+.status-pending{
+
+    background:#fef3c7;
+
+    color:#b45309;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+.status-overdue{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================
+   Buttons
+==========================================*/
+
+.payment-actions{
+
+    padding:20px;
+
+}
+
+.payment-actions button{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:16px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.payment-actions button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.pay-button{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.pay-button:hover{
+
+    background:#15803d;
+
+}
+
+/* ==========================================
+   Bottom Navigation
+==========================================*/
+
+.bottom-nav{
+
+    margin-top:auto;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    background:white;
+
+    border-top:1px solid #ddd;
+
+    padding:12px 0;
+
+    position:sticky;
+
+    bottom:0;
+
+}
+
+.bottom-nav a{
+
+    text-decoration:none;
+
+    color:#666;
+
+    font-size:13px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.bottom-nav a.active{
+
+    color:#2563eb;
+
+}
+
+/* ==========================================
+   Responsive
+==========================================*/
+
+@media(max-width:480px){
+
+    table{
+
+        font-size:13px;
+
+    }
+
+    th,
+    td{
+
+        padding:10px;
+
+    }
+
+    .summary-card h2{
+
+        font-size:24px;
+
+    }
+  .payment-method{
+
+padding:20px;
+
+}
+
+.payment-method h3{
+
+margin-bottom:10px;
+
+}
+
+.payment-method select{
+
+width:100%;
+
+padding:14px;
+
+border-radius:8px;
+
+border:1px solid #ccc;
+
+font-size:16px;
+
+background:white;
+
+}
+}

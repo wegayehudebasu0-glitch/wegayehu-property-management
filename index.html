@@ -1,0 +1,3041 @@
+property-management/
+
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>   Wegayehu Property Management System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+display:flex;
+}
+
+.sidebar{
+width:250px;
+background:#1f2937;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+overflow:auto;
+transition:.3s;
+}
+
+.logo{
+color:white;
+text-align:center;
+padding:25px;
+font-size:24px;
+font-weight:bold;
+background:#111827;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.sidebar ul li a{
+display:block;
+padding:18px;
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+.sidebar ul li a:hover{
+background:#2563eb;
+}
+
+.main{
+margin-left:250px;
+width:100%;
+}
+
+.header{
+height:70px;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+box-shadow:0 3px 8px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+  <div class="user-info">
+
+<span id="userName"></span>
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+  }
+
+.menu-btn{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+  <div class="quick-actions">
+
+<button onclick="location.href='payments.html'">
+View Payment History
+</button>
+
+<button onclick="location.href='utilities.html'">
+View Utility Bills
+</button>
+
+<button onclick="location.href='maintenance.html'">
+Submit Maintenance Request
+</button>
+
+<button onclick="location.href='announcements.html'">
+View Announcements
+</button>
+
+</div>
+  
+<div class="cards">
+
+<div class="card">
+<h3>Total Properties</h3>
+<h1 id="properties">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Total Tenants</h3>
+<h1 id="totalTenants">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Collected Rent</h3>
+<h1 id="collectedRent">$0</h1>
+</div>
+
+
+<div class="card">
+<h3>Pending Rent</h3>
+<h1 id="pendingRent">$0</h1>
+</div>
+<div class="card">
+
+<h3>
+Utility Expenses
+</h3>
+
+<h1 id="utilityCost">
+$0
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+Water & Electricity Bills
+</h3>
+
+<h1 id="utilityCount">
+0
+</h1>
+
+</div>
+  <div class="card">
+
+<h3>
+Pending Repairs
+</h3>
+
+<h1 id="pendingMaintenance">
+0
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+Maintenance Cost
+</h3>
+
+<h1 id="maintenanceCost">
+$0
+</h1>
+
+</div>
+</div>
+
+<div class="table-area">
+
+<h2>Recent Tenants</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Property</th>
+<th>Unit</th>
+<th>Rent</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="recentTenants">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+  <div class="table-area">
+
+<h2>
+Recent Rent Payments
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Tenant</th>
+<th>Property</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="recentRent">
+
+</tbody>
+
+
+</table>
+<div class="table-area">
+
+<h2>
+Recent Utility Bills
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Tenant</th>
+
+<th>Type</th>
+
+<th>Usage</th>
+
+<th>Total</th>
+
+<th>Month</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="recentUtilities">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+  <div class="table-area">
+
+<h2>
+Recent Maintenance Requests
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Tenant</th>
+
+<th>Category</th>
+
+<th>Status</th>
+
+<th>Technician</th>
+
+<th>Cost</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="recentMaintenance">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+</div>
+  .table-area{
+padding:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #ddd;
+}
+
+.status-paid{
+color:green;
+font-weight:bold;
+}
+
+.status-pending{
+color:red;
+font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.sidebar{
+left:-260px;
+z-index:1000;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.main{
+margin-left:0;
+}
+
+.menu-btn{
+display:block;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+
+<div class="logo">
+PROPERTY
+</div>
+
+<ul>
+
+<li><a href="#">Dashboard</a></li>
+<li><a href="#">Properties</a></li>
+<li><a href="#">Tenants</a></li>
+<li><a href="#">Rent</a></li>
+<li><a href="#">Utilities</a></li>
+<li><a href="#">Maintenance</a></li>
+<li><a href="#">Reports</a></li>
+<li><a href="#">Settings</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<h2>   Wegayehu Property Management Dashboard</h2>
+
+<div>
+Administrator
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Properties</h3>
+<h1 id="properties">15</h1>
+</div>
+
+<div class="card">
+<h3>Total Tenants</h3>
+<h1 id="tenants">48</h1>
+</div>
+
+<div class="card">
+<h3>Monthly Income</h3>
+<h1>$24,500</h1>
+</div>
+
+<div class="card">
+<h3>Pending Rent</h3>
+<h1>$3,250</h1>
+</div>
+
+</div>
+
+<div class="table-area">
+
+<h2>Property Management</h2>
+
+<div style="margin:20px 0; display:flex; flex-wrap:wrap; gap:10px;">
+
+<input
+id="search"
+type="text"
+placeholder="Search property..."
+style="padding:10px; flex:1; min-width:200px;"
+onkeyup="searchProperty()">
+
+<button onclick="showForm()">+ Add Property</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Property Name</th>
+<th>Location</th>
+<th>Units</th>
+<th>Monthly Rent</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody id="propertyTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div
+id="propertyForm"
+style="display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+width:350px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+border-radius:10px;
+z-index:999;">
+
+<h2>Add Property</h2>
+
+<input id="pname" placeholder="Property Name" style="width:100%;padding:10px;margin:8px 0;">
+
+<input id="location" placeholder="Location" style="width:100%;padding:10px;margin:8px 0;">
+
+<input id="units" type="number" placeholder="Units" style="width:100%;padding:10px;margin:8px 0;">
+
+<input id="rent" type="number" placeholder="Monthly Rent" style="width:100%;padding:10px;margin:8px 0;">
+
+<button onclick="saveProperty()">Save</button>
+
+<button onclick="closeForm()">Cancel</button>
+
+</div>
+
+</div>
+
+<script>
+let properties =
+JSON.parse(localStorage.getItem("properties")) || [];
+
+let editIndex = -1;
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+
+function showForm(){
+
+document.getElementById("propertyForm").style.display="block";
+
+}
+
+function closeForm(){
+
+document.getElementById("propertyForm").style.display="none";
+
+document.getElementById("pname").value="";
+document.getElementById("location").value="";
+document.getElementById("units").value="";
+document.getElementById("rent").value="";
+
+editIndex=-1;
+
+}
+
+function saveProperty(){
+
+const property={
+
+name:document.getElementById("pname").value,
+
+location:document.getElementById("location").value,
+
+units:document.getElementById("units").value,
+
+rent:document.getElementById("rent").value
+
+};
+
+if(editIndex==-1){
+
+properties.push(property);
+
+}else{
+
+properties[editIndex]=property;
+
+}
+
+localStorage.setItem("properties",JSON.stringify(properties));
+
+closeForm();
+
+loadProperties();
+
+}
+
+function loadProperties(){
+
+let html="";
+
+properties.forEach((p,index)=>{
+
+html+=`
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${p.name}</td>
+
+<td>${p.location}</td>
+
+<td>${p.units}</td>
+
+<td>$${p.rent}</td>
+
+<td>
+
+<button onclick="editProperty(${index})">Edit</button>
+
+<button onclick="deleteProperty(${index})">Delete</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("propertyTable").innerHTML=html;
+
+document.getElementById("properties").innerText=properties.length;
+
+}
+
+function deleteProperty(index){
+
+if(confirm("Delete this property?")){
+
+properties.splice(index,1);
+
+localStorage.setItem("properties",JSON.stringify(properties));
+
+loadProperties();
+
+}
+
+}
+
+function editProperty(index){
+
+editIndex=index;
+
+const p=properties[index];
+
+document.getElementById("pname").value=p.name;
+
+document.getElementById("location").value=p.location;
+
+document.getElementById("units").value=p.units;
+
+document.getElementById("rent").value=p.rent;
+
+showForm();
+
+}
+
+function searchProperty(){
+
+const keyword=document.getElementById("search").value.toLowerCase();
+
+let html="";
+
+properties.forEach((p,index)=>{
+
+if(
+
+p.name.toLowerCase().includes(keyword)
+
+||
+
+p.location.toLowerCase().includes(keyword)
+
+){
+
+html+=`
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${p.name}</td>
+
+<td>${p.location}</td>
+
+<td>${p.units}</td>
+
+<td>$${p.rent}</td>
+
+<td>
+
+<button onclick="editProperty(${index})">Edit</button>
+
+<button onclick="deleteProperty(${index})">Delete</button>
+
+</td>
+
+</tr>
+
+`;
+
+}
+
+});
+
+document.getElementById("propertyTable").innerHTML=html;
+
+}
+
+loadProperties();
+</script>
+<script src="js/permissions.js"></script>
+  <script src="js/audit.js"></script>
+
+<script src="js/security.js"></script>
+</body>
+</html>
+
+tenants.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tenant Management</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tenants.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            PropertyMS
+        </div>
+
+        <ul>
+
+            <li><a href="../index.html">Dashboard</a></li>
+
+            <li><a href="properties.html">Properties</a></li>
+
+            <li class="active">
+                <a href="#">Tenants</a>
+            </li>
+
+            <li><a href="rent.html">Rent</a></li>
+
+            <li><a href="utilities.html">Utilities</a></li>
+
+            <li><a href="maintenance.html">Maintenance</a></li>
+
+            <li><a href="reports.html">Reports</a></li>
+
+            <li><a href="settings.html">Settings</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <h1>Tenant Management</h1>
+
+            <button id="addTenantBtn">
+                + Add Tenant
+            </button>
+
+        </header>
+
+        <!-- Search -->
+
+        <section class="search-area">
+
+            <input
+                type="text"
+                id="searchTenant"
+                placeholder="Search tenant by name, phone or property">
+
+        </section>
+
+        <!-- Table -->
+
+        <section class="table-container">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Photo</th>
+
+                    <th>Name</th>
+
+                    <th>Phone</th>
+
+                    <th>Email</th>
+
+                    <th>Property</th>
+
+                    <th>Unit</th>
+
+                    <th>Rent</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="tenantTable">
+
+                    <!-- JavaScript loads tenants here -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal" id="tenantModal">
+
+<div class="modal-content">
+
+<h2>Add Tenant</h2>
+
+<form id="tenantForm">
+
+<input
+type="hidden"
+id="tenantId">
+
+<div class="form-group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="tenantName"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Phone</label>
+
+<input
+type="text"
+id="tenantPhone"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Email</label>
+
+<input
+type="email"
+id="tenantEmail">
+
+</div>
+
+<div class="form-group">
+
+<label>Property</label>
+
+<input
+type="text"
+id="tenantProperty">
+
+</div>
+
+<div class="form-group">
+
+<label>Unit Number</label>
+
+<input
+type="text"
+id="tenantUnit">
+
+</div>
+
+<div class="form-group">
+
+<label>Monthly Rent</label>
+
+<input
+type="number"
+id="tenantRent">
+
+</div>
+
+<div class="form-group">
+
+<label>Lease Start</label>
+
+<input
+type="date"
+id="leaseStart">
+
+</div>
+
+<div class="form-group">
+
+<label>Lease End</label>
+
+<input
+type="date"
+id="leaseEnd">
+
+</div>
+
+<div class="form-group">
+
+<label>Status</label>
+
+<select id="tenantStatus">
+
+<option value="Active">Active</option>
+
+<option value="Inactive">Inactive</option>
+
+<option value="Notice">Notice</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Photo</label>
+
+<input
+type="file"
+id="tenantPhoto"
+accept="image/*">
+
+</div>
+
+<div class="buttons">
+
+<button type="submit">
+
+Save Tenant
+
+</button>
+
+<button
+type="button"
+id="cancelBtn">
+
+Cancel
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="../js/tenants.js"></script>
+<script src="js/dashboard.js"></script>
+
+<nav class="bottom-nav">
+
+<a href="index.html" class="active">
+🏠
+<span>Home</span>
+</a>
+
+<a href="payments.html">
+💰
+<span>Payments</span>
+</a>
+
+<a href="utilities.html">
+⚡
+<span>Utilities</span>
+</a>
+
+<a href="maintenance.html">
+🔧
+<span>Maintenance</span>
+</a>
+
+<a href="profile.html">
+👤
+<span>Profile</span>
+</a>
+
+</nav>
+
+
+</body>
+</html>
+
+
+rent.html
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rent Collection</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/rent.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<aside class="sidebar">
+
+<div class="logo">
+PropertyMS
+</div>
+
+
+<ul>
+
+<li><a href="../index.html">Dashboard</a></li>
+
+<li><a href="properties.html">Properties</a></li>
+
+<li><a href="tenants.html">Tenants</a></li>
+
+<li class="active">
+<a href="#">Rent</a>
+</li>
+
+
+<li><a href="utilities.html">Utilities</a></li>
+
+<li><a href="maintenance.html">Maintenance</a></li>
+
+
+</ul>
+
+</aside>
+
+
+
+<main class="content">
+
+
+<header class="topbar">
+
+<h1>
+Rent Collection
+</h1>
+
+
+<button id="addRentBtn">
+
++ Add Payment
+
+</button>
+
+
+</header>
+
+
+
+<div class="search-area">
+
+<input 
+id="searchRent"
+placeholder="Search tenant or property">
+
+
+</div>
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Tenant</th>
+
+<th>Property</th>
+
+<th>Month</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Payment Date</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="rentTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+</div>
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<!-- Rent Modal -->
+
+
+<div class="modal" id="rentModal">
+
+
+<div class="modal-content">
+
+
+<h2>
+Add Rent Payment
+</h2>
+
+
+
+<form id="rentForm">
+
+
+
+<div class="form-group">
+
+<label>
+Tenant Name
+</label>
+
+<input id="rentTenant" required>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Property
+</label>
+
+<input id="rentProperty">
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Month
+</label>
+
+<input 
+type="month"
+id="rentMonth">
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Amount
+</label>
+
+<input
+type="number"
+id="rentAmount">
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Status
+</label>
+
+
+<select id="rentStatus">
+
+<option>
+Paid
+</option>
+
+<option>
+Pending
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+<div class="form-group">
+
+
+<label>
+Payment Date
+</label>
+
+
+<input 
+type="date"
+id="paymentDate">
+
+
+</div>
+
+
+
+<div class="buttons">
+
+<button type="submit">
+Save
+</button>
+
+
+<button 
+type="button"
+id="cancelRent">
+
+Cancel
+
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="../js/rent.js"></script>
+
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+pages/utilities.html
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Utility Billing</title>
+
+
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="../css/utilities.css">
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+PropertyMS
+
+</div>
+
+
+
+<ul>
+
+
+<li>
+<a href="../index.html">
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="properties.html">
+Properties
+</a>
+</li>
+
+
+<li>
+<a href="tenants.html">
+Tenants
+</a>
+</li>
+
+
+<li>
+<a href="rent.html">
+Rent
+</a>
+</li>
+
+
+
+<li class="active">
+
+<a href="#">
+Utilities
+</a>
+
+</li>
+
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<main class="content">
+
+
+
+<header class="topbar">
+
+
+<h1>
+Water & Electricity Billing
+</h1>
+
+
+<button id="addUtilityBtn">
+
++ Add Bill
+
+</button>
+
+
+
+</header>
+
+
+
+
+
+<div class="search-area">
+
+
+<input 
+id="searchUtility"
+
+placeholder="Search tenant or property">
+
+
+</div>
+
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>Tenant</th>
+
+<th>Property</th>
+
+<th>Type</th>
+
+<th>Usage</th>
+
+<th>Rate</th>
+
+<th>Total</th>
+
+<th>Month</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="utilityTable">
+
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<!-- Utility Modal -->
+
+
+<div class="modal" id="utilityModal">
+
+
+<div class="modal-content">
+
+
+<h2>
+Add Utility Bill
+</h2>
+
+
+
+<form id="utilityForm">
+
+
+
+<div class="form-group">
+
+
+<label>
+Tenant Name
+</label>
+
+
+<input id="utilityTenant" required>
+
+
+</div>
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Property
+</label>
+
+
+<input id="utilityProperty">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Utility Type
+</label>
+
+
+<select id="utilityType">
+
+
+<option>
+Water
+</option>
+
+
+<option>
+Electricity
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Previous Reading
+</label>
+
+
+<input 
+type="number"
+id="previousReading">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Current Reading
+</label>
+
+
+<input 
+type="number"
+id="currentReading">
+
+
+</div>
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Rate per Unit
+</label>
+
+
+<input 
+type="number"
+id="utilityRate">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Month
+</label>
+
+
+<input
+type="month"
+id="utilityMonth">
+
+
+</div>
+
+
+
+
+
+<div class="buttons">
+
+
+<button type="submit">
+
+Save
+
+</button>
+
+
+
+<button 
+type="button"
+id="cancelUtility">
+
+Cancel
+
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="../js/utilities.js"></script>
+
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+pages/maintenance.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maintenance Management</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="../css/maintenance.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+PropertyMS
+</div>
+
+
+<ul>
+
+<li>
+<a href="../index.html">
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="properties.html">
+Properties
+</a>
+</li>
+
+
+<li>
+<a href="tenants.html">
+Tenants
+</a>
+</li>
+
+
+<li>
+<a href="rent.html">
+Rent
+</a>
+</li>
+
+
+<li>
+<a href="utilities.html">
+Utilities
+</a>
+</li>
+
+
+<li class="active">
+
+<a href="#">
+Maintenance
+</a>
+
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<main class="content">
+
+
+<header class="topbar">
+
+
+<h1>
+Maintenance Requests
+</h1>
+
+
+<button id="addMaintenanceBtn">
+
++ New Request
+
+</button>
+
+
+</header>
+
+
+
+
+
+<div class="search-area">
+
+<input 
+id="searchMaintenance"
+
+placeholder="Search maintenance request">
+
+</div>
+
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>Tenant</th>
+
+<th>Category</th>
+
+<th>Problem</th>
+
+<th>Technician</th>
+
+<th>Priority</th>
+
+<th>Status</th>
+
+<th>Cost</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="maintenanceTable">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<!-- Maintenance Modal -->
+
+
+<div class="modal" id="maintenanceModal">
+
+
+<div class="modal-content">
+
+
+<h2>
+Maintenance Request
+</h2>
+
+
+
+<form id="maintenanceForm">
+
+
+
+<div class="form-group">
+
+<label>
+Tenant Name
+</label>
+
+<input id="maintenanceTenant" required>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Category
+</label>
+
+
+<select id="maintenanceCategory">
+
+
+<option>
+Electrical
+</option>
+
+
+<option>
+Plumbing
+</option>
+
+
+<option>
+Cleaning
+</option>
+
+
+<option>
+Other
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Problem Description
+</label>
+
+
+<textarea 
+id="maintenanceProblem"></textarea>
+
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Technician
+</label>
+
+
+<input id="technician">
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Priority
+</label>
+
+
+<select id="priority">
+
+
+<option>
+High
+</option>
+
+
+<option>
+Medium
+</option>
+
+
+<option>
+Low
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Status
+</label>
+
+
+<select id="maintenanceStatus">
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+In Progress
+</option>
+
+
+<option>
+Completed
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Repair Cost
+</label>
+
+
+<input 
+type="number"
+id="repairCost">
+
+</div>
+
+
+
+
+<div class="buttons">
+
+
+<button type="submit">
+
+Save
+
+</button>
+
+
+<button 
+type="button"
+id="cancelMaintenance">
+
+Cancel
+
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+</div>
+<div class="form-group">
+    <label>Repair Date</label>
+    <input type="date" id="repairDate">
+</div>
+</div>
+
+
+
+
+
+<script src="../js/maintenance.js"></script>
+
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+pages/reports.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports & Analytics</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/reports.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+PropertyMS
+
+</div>
+
+<ul>
+
+<li><a href="../index.html">Dashboard</a></li>
+
+<li><a href="properties.html">Properties</a></li>
+
+<li><a href="tenants.html">Tenants</a></li>
+
+<li><a href="rent.html">Rent</a></li>
+
+<li><a href="utilities.html">Utilities</a></li>
+
+<li><a href="maintenance.html">Maintenance</a></li>
+
+<li class="active"><a href="#">Reports</a></li>
+
+</ul>
+
+</aside>
+
+<!-- Main -->
+
+<main class="content">
+
+<header class="topbar">
+
+<h1>Reports & Analytics</h1>
+
+<div class="actions">
+
+<button id="printReport">
+Print Report
+</button>
+
+<button id="exportCSV">
+Export CSV
+</button>
+
+</div>
+
+</header>
+
+<!-- Summary Cards -->
+
+<section class="report-cards">
+
+<div class="report-card">
+
+<h4>Total Rent Collected</h4>
+
+<h2 id="totalRent">$0</h2>
+
+</div>
+
+<div class="report-card">
+
+<h4>Pending Rent</h4>
+
+<h2 id="pendingRent">$0</h2>
+
+</div>
+
+<div class="report-card">
+
+<h4>Utility Expenses</h4>
+
+<h2 id="utilityExpense">$0</h2>
+
+</div>
+
+<div class="report-card">
+
+<h4>Maintenance Cost</h4>
+
+<h2 id="maintenanceExpense">$0</h2>
+
+</div>
+
+<div class="report-card">
+
+<h4>Net Income</h4>
+
+<h2 id="netIncome">$0</h2>
+
+</div>
+
+<div class="report-card">
+
+<h4>Occupancy Rate</h4>
+
+<h2 id="occupancyRate">0%</h2>
+
+</div>
+
+</section>
+
+<!-- Monthly Summary -->
+
+<section class="table-container">
+
+<h2>Monthly Financial Summary</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Month</th>
+
+<th>Rent</th>
+
+<th>Utilities</th>
+
+<th>Maintenance</th>
+
+<th>Net Income</th>
+
+</tr>
+
+</thead>
+
+<tbody id="monthlySummary">
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- Recent Transactions -->
+
+<section class="table-container">
+
+<h2>Recent Transactions</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Type</th>
+
+<th>Description</th>
+
+<th>Amount</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody id="recentTransactions">
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- Building Statistics -->
+
+<section class="table-container">
+
+<h2>Building Statistics</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Item</th>
+
+<th>Value</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Total Properties</td>
+
+<td id="statProperties">0</td>
+
+</tr>
+
+<tr>
+
+<td>Total Tenants</td>
+
+<td id="statTenants">0</td>
+
+</tr>
+
+<tr>
+
+<td>Occupied Units</td>
+
+<td id="statOccupied">0</td>
+
+</tr>
+
+<tr>
+
+<td>Vacant Units</td>
+
+<td id="statVacant">0</td>
+
+</tr>
+
+<tr>
+
+<td>Total Utility Bills</td>
+
+<td id="statUtilities">0</td>
+
+</tr>
+
+<tr>
+
+<td>Total Maintenance Requests</td>
+
+<td id="statMaintenance">0</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="../js/reports.js"></script>
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+login.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PropertyMS Login</title>
+
+<link rel="stylesheet" href="../css/login.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+<div class="login-box">
+
+
+<h1>
+PropertyMS
+</h1>
+
+
+<p>
+Property Management System
+</p>
+
+
+
+<form id="loginForm">
+
+
+
+<div class="form-group">
+
+
+<label>
+Username
+</label>
+
+
+<input 
+type="text"
+id="username"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Password
+</label>
+
+
+<input 
+type="password"
+id="password"
+required>
+
+
+</div>
+
+
+
+
+<div class="form-group">
+
+
+<label>
+Role
+</label>
+
+
+<select id="role">
+
+
+<option>
+Admin
+</option>
+
+
+<option>
+Manager
+</option>
+
+
+<option>
+Accountant
+</option>
+
+
+<option>
+Guard
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+<button type="submit">
+
+Login
+
+</button>
+
+
+
+<p id="loginMessage"></p>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script src="../js/auth.js"></script>
+
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+pages/users.html
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Management</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="../css/users.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+PropertyMS
+
+</div>
+
+
+<ul>
+
+<li>
+<a href="../index.html">
+Dashboard
+</a>
+</li>
+
+
+<li class="active">
+
+<a href="#">
+Users
+</a>
+
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<main class="content">
+
+
+<header class="topbar">
+
+
+<h1>
+User Management
+</h1>
+
+
+<button id="addUserBtn">
+
++ Add User
+
+</button>
+
+
+</header>
+
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Username</th>
+
+<th>Role</th>
+
+<th>Action</th>
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="userTable">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- User Modal -->
+
+
+<div class="modal" id="userModal">
+
+
+<div class="modal-content">
+
+
+<h2>
+Create User
+</h2>
+
+
+<form id="userForm">
+
+
+
+<div class="form-group">
+
+<label>
+Username
+</label>
+
+<input id="newUsername" required>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Password
+</label>
+
+<input 
+type="password"
+id="newPassword"
+required>
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Role
+</label>
+
+
+<select id="newRole">
+
+
+<option>Admin</option>
+
+<option>Manager</option>
+
+<option>Accountant</option>
+
+<option>Guard</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+<div class="buttons">
+
+
+<button type="submit">
+
+Save
+
+</button>
+
+
+<button 
+type="button"
+id="cancelUser">
+
+Cancel
+
+</button>
+
+
+</div>
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="../js/users.js"></script>
+
+<script src="../js/audit.js"></script>
+
+<script src="../js/security.js"></script>
+
+</body>
+
+</html>
+
+tenant/login.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Tenant Login</title>
+
+<link rel="stylesheet"
+href="../css/tenant.css">
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h1>Tenant Portal</h1>
+
+<p>Property Management System</p>
+
+<form id="tenantLoginForm">
+
+<input
+type="text"
+id="tenantUsername"
+placeholder="Username"
+required>
+
+<input
+type="password"
+id="tenantPassword"
+placeholder="Password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<p id="tenantMessage"></p>
+
+</div>
+
+<script src="../js/tenant-auth.js"></script>
+
+</body>
+
+</html>
+
+tenant/payments.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Tenant Payments</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tenant.css">
+<link rel="stylesheet" href="../css/payment.css">
+
+</head>
+
+<body>
+
+<div class="mobile-container">
+
+<header class="mobile-header">
+
+<h1>Payment Center</h1>
+
+<p>Manage your rent and utility payments</p>
+
+</header>
+
+<section class="summary-cards">
+
+<div class="summary-card">
+
+<h3>Rent Due</h3>
+
+<h2 id="rentDue">ETB 0.00</h2>
+
+<p id="rentStatus">No outstanding balance</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Utility Bills</h3>
+
+<h2 id="utilityDue">ETB 0.00</h2>
+
+<p>Water & Electricity</p>
+
+</div>
+
+<div class="summary-card total">
+
+<h3>Total Amount Due</h3>
+
+<h1 id="totalDue">ETB 0.00</h1>
+
+</div>
+
+</section>
+
+<section class="invoice-section">
+
+<h2>Outstanding Invoices</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Invoice</th>
+
+<th>Type</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="invoiceTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+<section class="history-section">
+
+<h2>Recent Payments</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Description</th>
+
+<th>Amount</th>
+
+<th>Receipt</th>
+
+</tr>
+
+</thead>
+
+<tbody id="paymentHistory">
+
+</tbody>
+
+</table>
+
+</section>
+
+<div class="payment-actions">
+
+<button id="payNowBtn">
+
+  <div class="payment-method">
+
+<h3>Payment Method</h3>
+
+<select id="paymentMethod">
+
+<option value="Bank Transfer">Bank Transfer</option>
+
+<option value="Mobile Wallet">Mobile Wallet</option>
+
+<option value="Credit/Debit Card">Credit / Debit Card</option>
+
+<option value="Cash">Cash</option>
+
+</select>
+
+</div>
+  
+Pay Selected Invoice
+
+</button>
+
+</div>
+
+<nav class="bottom-nav">
+
+<a href="index.html">🏠<span>Home</span></a>
+
+<a href="payments.html" class="active">💳<span>Payments</span></a>
+
+<a href="utilities.html">⚡<span>Utilities</span></a>
+
+<a href="maintenance.html">🔧<span>Maintenance</span></a>
+
+<a href="profile.html">👤<span>Profile</span></a>
+
+</nav>
+
+</div>
+
+<script src="../js/payment.js"></script>
+
+</body>
+
+</html>
